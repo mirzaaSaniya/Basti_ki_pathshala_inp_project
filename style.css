@@ -1,0 +1,1128 @@
+/* ==========================================================================
+       1. DESIGN TOKENS & VARIABLES (Earthy Warmth + Hopeful Accents)
+       ========================================================================== */
+    :root {
+      --bg-primary: #fdfbf7;       /* Warm Ivory / Paper */
+      --bg-secondary: #f5efe6;     /* Soft Sandstone */
+      --bg-card: #ffffff;          /* Clean Crisp White */
+      --text-primary: #1e2421;     /* Deep Charcoal Forest */
+      --text-secondary: #525c57;   /* Muted Slate Earth */
+      --text-muted: #7a857f;       /* Soft Stone */
+      --accent-primary: #e06d3b;   /* Terracotta Hopeful Amber */
+      --accent-primary-hover: #c95827;
+      --accent-secondary: #1b6b52; /* Deep Leaf Emerald */
+      --accent-secondary-soft: #e6f2ee;
+      --accent-warm-soft: #fcf0ea;
+      --border-light: #e6dfd5;
+      --shadow-sm: 0 2px 8px rgba(30, 36, 33, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 36, 33, 0.07);
+      --shadow-lg: 0 20px 45px rgba(30, 36, 33, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --container-max: 1180px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.2;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-secondary);
+      background: var(--accent-secondary-soft);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.0625rem;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE ELEMENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.65rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(224, 109, 59, 0.32);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(224, 109, 59, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--accent-secondary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(27, 107, 82, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background-color: #14533f;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background-color: var(--bg-secondary);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.15rem;
+      font-size: 0.875rem;
+      min-height: 40px;
+    }
+
+    /* ==========================================================================
+       4. STICKY HEADER & MOBILE NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-primary), #f0935b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand span small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 0.5rem;
+      border-radius: 10px;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.25rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 0.5rem 0;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer-ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* Sticky Bottom Bar for Mobile Ergonomics */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 990;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-light);
+      padding: 0.65rem 1rem;
+      gap: 0.75rem;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 4.5rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent-primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+    }
+
+    .trust-pill svg {
+      color: var(--accent-secondary);
+    }
+
+    /* Hero Visual Illustration Card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-illustration {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(145deg, #f7e6d4 0%, #e7f3ee 100%);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-live-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-primary);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-secondary);
+      display: inline-block;
+      margin-right: 0.45rem;
+      box-shadow: 0 0 0 4px rgba(27, 107, 82, 0.18);
+    }
+
+    /* ==========================================================================
+       6. DYNAMIC IMPACT DASHBOARD
+       ========================================================================== */
+    .impact-section {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      padding: 1.85rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .metric-icon.warm {
+      background: var(--accent-warm-soft);
+      color: var(--accent-primary);
+    }
+
+    .metric-icon.green {
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+    }
+
+    .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent-secondary);
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.warm {
+      background: var(--accent-primary);
+    }
+
+    .metric-goal {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       7. SUCCESS STORIES & VOICES (Filterable Grid)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.3rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .story-card.hidden {
+      display: none;
+    }
+
+    .story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .story-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .story-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.35rem;
+    }
+
+    .tag-student {
+      background: var(--accent-warm-soft);
+      color: var(--accent-primary);
+    }
+
+    .tag-intern {
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+    }
+
+    .tag-drive {
+      background: #eef2ff;
+      color: #3b5bdb;
+    }
+
+    .story-quote {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .story-milestone {
+      background: var(--bg-primary);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE DONATION & TRANSPARENCY CALCULATOR
+       ========================================================================== */
+    .donate-section {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .donate-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .preset-btn {
+      padding: 0.85rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: var(--transition);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .preset-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 12px rgba(224, 109, 59, 0.25);
+    }
+
+    .slider-box {
+      margin-bottom: 1.75rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .custom-amount-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-primary);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      width: 150px;
+    }
+
+    .custom-amount-input-wrap span {
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 0.35rem;
+    }
+
+    .custom-amount-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-secondary);
+      background: #ffffff;
+    }
+
+    .referral-feedback {
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+      color: var(--accent-secondary);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Right side: Live Outcome Breakdown */
+    .impact-preview-panel {
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .outcome-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .outcome-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-card);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .outcome-badge {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .transparency-bar-box {
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .split-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    /* ==========================================================================
+       9. VOLUNTEER & INTERNSHIP PORTAL + RESOURCE HUB
+       ========================================================================== */
+    .portal-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-tab-btn {
+      padding: 0.9rem 1.75rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .portal-tab-btn.active {
+      border-color: var(--accent-secondary);
+      background: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      padding: 1.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .portal-cta-banner {
+      background: linear-gradient(135deg, #1b6b52 0%, #134e3b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .portal-cta-banner h3 {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .portal-cta-banner p {
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 560px;
+    }
+
+    /* Resource Hub Cards */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .resource-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       10. FOOTER & TRUST BADGES
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--text-primary);
+      color: #e6dfd5;
+      padding: 4.5rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .badge-80g {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a3e4ce;
+    }
+
+    .site-footer h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: #b8c2bd;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: #9aa5a0;
+    }
+
+    /* ==========================================================================
+       11. MODALS (Checkout Receipt, Volunteer Application, Resource Preview)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 23, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalPop 0.25s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .receipt-box {
+      background: var(--bg-primary);
+      border: 1.5px dashed var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid, .donate-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stories-grid, .steps-grid, .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .header-actions {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .mobile-sticky-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      body {
+        padding-bottom: 68px; /* Space for mobile sticky CTAs */
+      }
+      .section-padding {
+        padding: 4rem 0;
+      }
+      .stories-grid, .steps-grid, .resource-grid, .impact-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .donate-wrapper {
+        padding: 1.5rem;
+      }
+    }

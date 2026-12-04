@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basti Ki Pathshala Foundation | Education for Every Child</title>
+  <!-- Google Font: Inter & Plus Jakarta Sans for clean, warm legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Basti Ki Pathshala Foundation Home">
+        <div class="brand-icon">
+          <!-- Open Book & Sun Custom SVG Logo -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <span>
+          Basti Ki Pathshala
+          <small>Foundation • Regd. NGO</small>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#stories">Stories & Voices</a></li>
+          <li><a href="#donate">Transparency</a></li>
+          <li><a href="#volunteer">Volunteer & Intern</a></li>
+          <li><a href="#resources">Resource Hub</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openJoinModal('Teaching Volunteer')">Join Us</button>
+        <a href="#donate" class="btn btn-primary btn-sm">Donate Now</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#impact" onclick="closeMobileMenu()">Our Impact</a></li>
+        <li><a href="#stories" onclick="closeMobileMenu()">Stories & Voices</a></li>
+        <li><a href="#donate" onclick="closeMobileMenu()">Donation Calculator</a></li>
+        <li><a href="#volunteer" onclick="closeMobileMenu()">Volunteer & Internship Portal</a></li>
+        <li><a href="#resources" onclick="closeMobileMenu()">Volunteer Resource Hub</a></li>
+      </ul>
+      <div class="mobile-drawer-ctas">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeMobileMenu(); openJoinModal('Teaching Volunteer');">Join Us</button>
+        <a href="#donate" class="btn btn-primary btn-sm" onclick="closeMobileMenu()">Donate Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Mobile Thumb-Friendly Action Bar -->
+  <div class="mobile-sticky-bar">
+    <button type="button" class="btn btn-outline btn-sm" onclick="openJoinModal('Fundraising & Social Media Intern')">Join Us</button>
+    <a href="#donate" class="btn btn-primary btn-sm">Donate Now</a>
+  </div>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            Grassroots Education Movement
+          </span>
+          <h1>Bringing Classrooms to Every <span class="highlight">Basti</span> Across India.</h1>
+          <p class="hero-lead">
+            Every child deserves more than survival—they deserve a slate, a mentor, and a future. Basti Ki Pathshala Foundation transforms underserved neighborhoods into vibrant open-air learning hubs.
+          </p>
+          <div class="hero-ctas">
+            <a href="#donate" class="btn btn-primary">
+              Sponsor a Child's Kit
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-outline" onclick="openJoinModal('Teaching Volunteer')">
+              Become a Volunteer / Intern
+            </button>
+          </div>
+          <div class="hero-trust-strip">
+            <span class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              80G & 12A Certified
+            </span>
+            <span class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              92% Direct Program Allocation
+            </span>
+            <span class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              42+ Active Learning Centers
+            </span>
+          </div>
+        </div>
+
+        <!-- Custom Storytelling Illustration Card -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-illustration">
+              <svg viewBox="0 0 440 310" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Children learning together in an open community pathshala">
+                <!-- Warm Sun & Sky Backdrop -->
+                <circle cx="345" cy="68" r="38" fill="#F6B97A" opacity="0.55"/>
+                <circle cx="345" cy="68" r="24" fill="#E06D3B"/>
+                <!-- Community Canopy / Tree -->
+                <path d="M60 250 Q75 130 140 120 Q200 110 215 250 Z" fill="#1B6B52" opacity="0.14"/>
+                <circle cx="115" cy="110" r="52" fill="#1B6B52" opacity="0.85"/>
+                <circle cx="165" cy="125" r="42" fill="#2A8568" opacity="0.9"/>
+                <rect x="128" y="145" width="12" height="105" rx="6" fill="#6E4E3A"/>
+                <!-- Learning Chalkboard -->
+                <rect x="215" y="105" width="155" height="105" rx="12" fill="#1E2421" stroke="#D9A066" stroke-width="6"/>
+                <text x="236" y="142" fill="#FDFBF7" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">क ख ग • A B C</text>
+                <text x="236" y="168" fill="#F6B97A" font-family="Inter, sans-serif" font-size="13" font-weight="600">1 + 2 = 3  ★</text>
+                <line x1="236" y1="184" x2="342" y2="184" stroke="#525C57" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Seated Students & Mentor Silhouettes (Warm Geometric Art) -->
+                <circle cx="120" cy="205" r="16" fill="#E06D3B"/>
+                <path d="M96 255 C96 232, 144 232, 144 255 Z" fill="#E06D3B"/>
+                <circle cx="175" cy="212" r="14" fill="#2A8568"/>
+                <path d="M154 255 C154 235, 196 235, 196 255 Z" fill="#2A8568"/>
+                <circle cx="230" cy="212" r="14" fill="#D98236"/>
+                <path d="M209 255 C209 235, 251 235, 251 255 Z" fill="#D98236"/>
+                <!-- Ground Mat -->
+                <rect x="45" y="252" width="350" height="14" rx="7" fill="#D9C7B2"/>
+              </svg>
+            </div>
+            <div class="hero-live-badge">
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--accent-secondary); text-transform: uppercase;">
+                  <span class="pulse-dot"></span>Live Winter Drive 2026
+                </div>
+                <div style="font-weight: 700; font-size: 0.96rem; margin-top: 2px;">
+                  1,840 / 2,000 School Kits Funded
+                </div>
+              </div>
+              <a href="#donate" class="btn btn-secondary btn-sm">Support Drive</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         DYNAMIC IMPACT DASHBOARD
+         ======================================================================== -->
+    <section id="impact" class="impact-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Measurable Ground Impact</span>
+          <h2>Every Rupee Tracked. Every Milestone Verified.</h2>
+          <p>We replace vague promises with transparent community metrics updated across our Delhi-NCR, Uttar Pradesh, and Rajasthan learning clusters.</p>
+        </div>
+
+        <div class="impact-grid" id="impactGrid">
+          <!-- Metric 1 -->
+          <div class="metric-card">
+            <div class="metric-icon warm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="metric-value" data-target="4850" data-suffix="+">0</div>
+            <div class="metric-label">Children Enrolled</div>
+            <div class="progress-track">
+              <div class="progress-fill warm" data-progress="88%"></div>
+            </div>
+            <div class="metric-goal">
+              <span>2026 Annual Target</span>
+              <strong>88% of 5,500</strong>
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="metric-card">
+            <div class="metric-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="metric-value" data-target="42" data-suffix="">0</div>
+            <div class="metric-label">Active Pathshalas</div>
+            <div class="progress-track">
+              <div class="progress-fill" data-progress="84%"></div>
+            </div>
+            <div class="metric-goal">
+              <span>Cluster Expansion</span>
+              <strong>42 / 50 Centers</strong>
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="metric-card">
+            <div class="metric-icon warm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div class="metric-value" data-target="18400" data-suffix="+">0</div>
+            <div class="metric-label">Books & Kits Distributed</div>
+            <div class="progress-track">
+              <div class="progress-fill warm" data-progress="92%"></div>
+            </div>
+            <div class="metric-goal">
+              <span>Stationery & Readers</span>
+              <strong>92% Delivered</strong>
+            </div>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="metric-card">
+            <div class="metric-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="metric-value" data-target="1260" data-suffix="+">0</div>
+            <div class="metric-label">Volunteer Mentors</div>
+            <div class="progress-track">
+              <div class="progress-fill" data-progress="79%"></div>
+            </div>
+            <div class="metric-goal">
+              <span>Youth & Fellows</span>
+              <strong>79% Active Retention</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         INTERACTIVE SUCCESS STORIES & VOICES
+         ======================================================================== -->
+    <section id="stories" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Human Voices & Journeys</span>
+          <h2>Stories From the Chalkboard</h2>
+          <p>Meet the students stepping into formal schools for the first time, and the student interns powering our grassroots drives.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-bar" role="tablist" aria-label="Filter Success Stories">
+          <button type="button" class="filter-btn active" data-filter="all">All Stories (6)</button>
+          <button type="button" class="filter-btn" data-filter="student">Students</button>
+          <button type="button" class="filter-btn" data-filter="intern">Interns</button>
+          <button type="button" class="filter-btn" data-filter="drive">Community Drives</button>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid">
+          <!-- Story 1: Student -->
+          <article class="story-card" data-category="student">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #fcf0ea; color: #e06d3b;">AR</div>
+                <div>
+                  <span class="story-tag tag-student">Student Journey</span>
+                  <h3>Aarav, Age 11</h3>
+                  <small style="color: var(--text-muted);">Yamuna Khadar Pathshala</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "Before Basti Ki Pathshala came near our lane, I helped sort scrap all morning. Today I can read English stories and solve fractions faster than my older cousin."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: Mainstreamed into Class 6 at Govt. Sarvodaya Vidyalaya
+            </div>
+          </article>
+
+          <!-- Story 2: Intern -->
+          <article class="story-card" data-category="intern">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #e6f2ee; color: #1b6b52;">SG</div>
+                <div>
+                  <span class="story-tag tag-intern">Fundraising Intern</span>
+                  <h3>Shreya Gupta</h3>
+                  <small style="color: var(--text-muted);">DU Student • 6-Week Fellow</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "Using my referral code during the Back-to-School campaign, I rallied 28 family friends and college peers to sponsor complete year-long stationery kits."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: Raised ₹24,500 • Sponsored 49 Children's Monthly Kits
+            </div>
+          </article>
+
+          <!-- Story 3: Intern -->
+          <article class="story-card" data-category="intern">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #e6f2ee; color: #1b6b52;">PA</div>
+                <div>
+                  <span class="story-tag tag-intern">Teaching Volunteer</span>
+                  <h3>Pooja Arora</h3>
+                  <small style="color: var(--text-muted);">Weekend Educator • Noida</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "Spending two hours every Saturday teaching foundational Hindi and basic hygiene showed me how hunger for learning thrives when fear is removed."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: Mentored 35 First-Generation Learners Over 8 Months
+            </div>
+          </article>
+
+          <!-- Story 4: Student -->
+          <article class="story-card" data-category="student">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #fcf0ea; color: #e06d3b;">MK</div>
+                <div>
+                  <span class="story-tag tag-student">Student Journey</span>
+                  <h3>Muskan Kumari, Age 13</h3>
+                  <small style="color: var(--text-muted);">Indraprastha Cluster</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "My parents worried about sending me far for tuition. Because our Pathshala runs safely inside our community courtyard, my mother encouraged me to attend daily."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: Awarded Digital Literacy Certificate & Peer Leader Badge
+            </div>
+          </article>
+
+          <!-- Story 5: Community Drive -->
+          <article class="story-card" data-category="drive">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #eef2ff; color: #3b5bdb;">BD</div>
+                <div>
+                  <span class="story-tag tag-drive">Community Drive</span>
+                  <h3>Kitab Ghar Book Drive</h3>
+                  <small style="color: var(--text-muted);">18 Neighborhood Chapters</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "Our youth volunteers set up weekend collection desks across 18 residential societies, sorting and cataloging storybooks, atlases, and geometry boxes."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: 3,200+ Pre-Loved & New Books Added to Mobile Libraries
+            </div>
+          </article>
+
+          <!-- Story 6: Community Drive -->
+          <article class="story-card" data-category="drive">
+            <div>
+              <div class="story-header">
+                <div class="avatar-circle" style="background: #eef2ff; color: #3b5bdb;">HC</div>
+                <div>
+                  <span class="story-tag tag-drive">Community Drive</span>
+                  <h3>Drishti Eye & Health Camp</h3>
+                  <small style="color: var(--text-muted);">Partnered Pediatricians</small>
+                </div>
+              </div>
+              <p class="story-quote">
+                "Many children struggled to read the blackboard due to undiagnosed vision issues. Free eye screenings and prescription glasses transformed classroom focus."
+              </p>
+            </div>
+            <div class="story-milestone">
+              Milestone: 640 Children Screened & 112 Free Spectacles Provided
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         INTERACTIVE DONATION & TRANSPARENCY CALCULATOR
+         ======================================================================== -->
+    <section id="donate" class="donate-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">100% Transparent Giving</span>
+          <h2>See Your Contribution in Action</h2>
+          <p>Slide or select an amount to calculate the exact classroom supplies, nutrition, and learning hours your gift unlocks.</p>
+        </div>
+
+        <div class="donate-wrapper">
+          <!-- Left: Controls & Referral Code -->
+          <div>
+            <label class="form-label" style="font-size: 0.95rem; margin-bottom: 0.75rem;">1. Choose Contribution Amount (INR)</label>
+            <div class="preset-grid" id="presetGrid">
+              <button type="button" class="preset-btn active" data-amount="500">₹500</button>
+              <button type="button" class="preset-btn" data-amount="1500">₹1,500</button>
+              <button type="button" class="preset-btn" data-amount="3000">₹3,000</button>
+              <button type="button" class="preset-btn" data-amount="5000">₹5,000</button>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <span style="font-size: 0.88rem; color: var(--text-secondary); font-weight: 600;">Or slide / enter custom amount:</span>
+                <div class="custom-amount-input-wrap">
+                  <span>₹</span>
+                  <input type="number" id="customAmountInput" min="100" max="100000" step="100" value="500" aria-label="Custom Donation Amount in Rupees" />
+                </div>
+              </div>
+              <input type="range" id="amountSlider" min="100" max="15000" step="100" value="500" aria-label="Donation Amount Slider" />
+              <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem;">
+                <span>₹100</span>
+                <span>₹5,000</span>
+                <span>₹10,000</span>
+                <span>₹15,000+</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="donorName">Your Full Name *</label>
+                <input type="text" id="donorName" class="form-input" placeholder="e.g., Rohan Sharma" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="donorEmail">Email for 80G Receipt *</label>
+                <input type="email" id="donorEmail" class="form-input" placeholder="rohan@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="referralCodeInput">
+                Student Intern Referral Code <span style="font-weight: 400; color: var(--text-muted);">(Optional)</span>
+              </label>
+              <input type="text" id="referralCodeInput" class="form-input" placeholder="e.g., BKP-SHREYA26 or BKP-POOJA" />
+              <div class="referral-feedback" id="referralFeedback"></div>
+            </div>
+
+            <button type="button" id="proceedDonateBtn" class="btn btn-primary" style="width: 100%; font-size: 1.02rem; padding: 1rem;">
+              Donate ₹<span id="btnAmountText">500</span> & Generate Instant Receipt
+            </button>
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Eligible for 50% tax deduction under Section 80G of the Income Tax Act, India.
+            </p>
+          </div>
+
+          <!-- Right: Real-Time Tangible Impact Breakdown -->
+          <div class="impact-preview-panel">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: var(--accent-secondary); letter-spacing: 0.05em;">Your Direct Impact</span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.45rem; color: var(--accent-primary);" id="previewAmountDisplay">₹500</span>
+              </div>
+
+              <ul class="outcome-list">
+                <li class="outcome-item">
+                  <div class="outcome-badge" id="stationeryCount">2</div>
+                  <div>
+                    <strong style="display: block; font-size: 0.95rem;">Complete Stationery & Slate Kits</strong>
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Notebooks, pencils, geometry box & bilingual primer</span>
+                  </div>
+                </li>
+                <li class="outcome-item">
+                  <div class="outcome-badge" id="tuitionMonths">1</div>
+                  <div>
+                    <strong style="display: block; font-size: 0.95rem;">Months of Mentored Pathshala Classes</strong>
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Daily foundational literacy, numeracy & hygiene sessions</span>
+                  </div>
+                </li>
+                <li class="outcome-item">
+                  <div class="outcome-badge" id="nutritionMeals">10</div>
+                  <div>
+                    <strong style="display: block; font-size: 0.95rem;">Nutritious Mid-Class Fruit & Milk Packs</strong>
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Supporting classroom attendance and child focus</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="transparency-bar-box">
+              <div style="display: flex; justify-content: space-between; font-weight: 600; color: var(--text-primary);">
+                <span>Fund Utilization Commitment</span>
+                <span>92% Field Programs</span>
+              </div>
+              <div class="split-bar" aria-hidden="true">
+                <div style="width: 92%; background: var(--accent-secondary);"></div>
+                <div style="width: 8%; background: var(--accent-primary);"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.76rem;">
+                <span>● 92% Books, Teachers & Centers</span>
+                <span>● 8% Audit & Ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VOLUNTEER & INTERNSHIP PORTAL + RESOURCE HUB
+         ======================================================================== -->
+    <section id="volunteer" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Youth & Community Action</span>
+          <h2>How to Get Involved</h2>
+          <p>Whether you can teach on weekends at a nearby Basti or lead digital fundraising campaigns from campus, there is a structured track for you.</p>
+        </div>
+
+        <!-- Track Switcher Tabs -->
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab-btn active" id="tabTeaching" onclick="switchPortalTrack('teaching')">
+            Teaching Volunteer (On-Ground)
+          </button>
+          <button type="button" class="portal-tab-btn" id="tabInternship" onclick="switchPortalTrack('internship')">
+            Fundraising & Social Media Intern (Remote / Hybrid)
+          </button>
+        </div>
+
+        <!-- Dynamic 3-Step Onboarding Flow -->
+        <div class="steps-grid" id="portalStepsGrid">
+          <!-- Populated dynamically via JS for snappy track switching -->
+        </div>
+
+        <!-- Action Banner -->
+        <div class="portal-cta-banner">
+          <div>
+            <h3 id="bannerTitle">Ready to Step Into a Pathshala Classroom?</h3>
+            <p id="bannerSubtitle">Commit just 2 hours a week. Receive structured lesson plans, mentor orientation, and an official Volunteering Certificate.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="bannerApplyBtn" onclick="openJoinModal('Teaching Volunteer')">
+            Apply for Teaching Track
+          </button>
+        </div>
+
+        <!-- Volunteer & Intern Resource Hub -->
+        <div id="resources" style="padding-top: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem;">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 0.5rem;">Volunteer Resource Hub</span>
+              <h3 style="font-size: 1.65rem;">Toolkits, Lesson Plans & Drive Guides</h3>
+            </div>
+            <span style="font-size: 0.88rem; color: var(--text-secondary);">Instant preview & text download for active fellows</span>
+          </div>
+
+          <div class="resource-grid">
+            <div class="resource-card">
+              <div>
+                <span class="story-tag tag-intern" style="margin-bottom: 0.75rem;">Intern Media Kit</span>
+                <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Fundraising & Social Outreach Playbook</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">WhatsApp templates, Instagram story prompts, and referral tracking guidelines to hit your campaign milestone.</p>
+              </div>
+              <div style="display: flex; gap: 0.6rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="previewResource('mediaKit')">Preview Guide</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadResource('mediaKit')">Download</button>
+              </div>
+            </div>
+
+            <div class="resource-card">
+              <div>
+                <span class="story-tag tag-student" style="margin-bottom: 0.75rem;">Educator Curriculum</span>
+                <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Foundational Literacy & Numeracy (FLN) Kit</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Activity-based bilingual lesson modules designed for multi-age open-air classrooms without heavy textbooks.</p>
+              </div>
+              <div style="display: flex; gap: 0.6rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="previewResource('flnKit')">Preview Guide</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadResource('flnKit')">Download</button>
+              </div>
+            </div>
+
+            <div class="resource-card">
+              <div>
+                <span class="story-tag tag-drive" style="margin-bottom: 0.75rem;">Community SOP</span>
+                <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Weekend Book & Stationery Drive Checklist</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Step-by-step checklist for organizing collection desks in colleges and residential societies.</p>
+              </div>
+              <div style="display: flex; gap: 0.6rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="previewResource('driveKit')">Preview Guide</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadResource('driveKit')">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST HIGH-TRUST FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="brand-icon" style="width: 34px; height: 34px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            Basti Ki Pathshala Foundation
+          </div>
+          <p style="font-size: 0.9rem; color: #b8c2bd; max-width: 340px;">
+            A grassroots non-profit organization committed to breaking the cycle of poverty through accessible, joyful, and consistent community education.
+          </p>
+          <div class="footer-badges">
+            <span class="badge-80g">✓ 80G Tax Exempt</span>
+            <span class="badge-80g">✓ 12A Registered</span>
+            <span class="badge-80g">✓ CSR-1 Compliant</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#impact">Impact Dashboard</a></li>
+            <li><a href="#stories">Student & Intern Stories</a></li>
+            <li><a href="#donate">Impact Calculator</a></li>
+            <li><a href="#volunteer">Internship Tracks</a></li>
+            <li><a href="#resources">Volunteer Resource Hub</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Transparency & Governance</h4>
+          <ul class="footer-links">
+            <li><a href="#donate">Annual Audit Summary (FY 25-26)</a></li>
+            <li><a href="#donate">Child Protection Policy</a></li>
+            <li><a href="#donate">80G Receipt Verification</a></li>
+            <li><a href="#volunteer">Intern Certificate Lookup</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Reach Our Team</h4>
+          <ul class="footer-links">
+            <li>Head Office: Sector 62, Noida & New Delhi, India</li>
+            <li>Email: contact@bastikipathshala.org</li>
+            <li>Volunteer Desk: +91 98110 45210 (Mon–Sat, 10 AM – 6 PM)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Basti Ki Pathshala Foundation. All rights reserved.</span>
+        <span>Built with warmth for equitable education across India.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: DONATION CHECKOUT & INSTANT 80G RECEIPT
+       ======================================================================== -->
+  <div class="modal-backdrop" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="donationModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('donationModal')" aria-label="Close modal">✕</button>
+      <span class="eyebrow" style="margin-bottom: 0.65rem;">Contribution Confirmed</span>
+      <h3 id="donationModalTitle" style="font-size: 1.5rem; margin-bottom: 0.4rem;">Thank You for Lighting a Lamp of Learning!</h3>
+      <p style="font-size: 0.92rem; color: var(--text-secondary);">
+        Your pledge has been recorded. Below is your instant contribution summary and provisional 80G acknowledgment.
+      </p>
+
+      <div class="receipt-box" id="receiptDetails">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="downloadReceiptText()">Download Receipt (.txt)</button>
+        <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal('donationModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: VOLUNTEER & INTERNSHIP APPLICATION FORM
+       ======================================================================== -->
+  <div class="modal-backdrop" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('joinModal')" aria-label="Close modal">✕</button>
+      <div id="joinFormContainer">
+        <span class="eyebrow" style="margin-bottom: 0.5rem;">Join the Movement</span>
+        <h3 id="joinModalTitle" style="font-size: 1.45rem; margin-bottom: 0.4rem;">Apply as Volunteer / Intern</h3>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Fill in your details below. Our coordinator shares your welcome kit and unique referral ID immediately upon submission.
+        </p>
+
+        <form id="volunteerForm">
+          <div class="form-group">
+            <label class="form-label" for="applicantName">Full Name *</label>
+            <input type="text" id="applicantName" class="form-input" placeholder="e.g., Ananya Verma" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+            <div class="form-group">
+              <label class="form-label" for="applicantEmail">Email Address *</label>
+              <input type="email" id="applicantEmail" class="form-input" placeholder="ananya@college.edu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="applicantPhone">WhatsApp Number *</label>
+              <input type="tel" id="applicantPhone" class="form-input" placeholder="+91 98XXXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="applicantTrack">Preferred Track *</label>
+            <select id="applicantTrack" class="form-input">
+              <option value="Teaching Volunteer">Teaching Volunteer (Weekend On-Ground)</option>
+              <option value="Fundraising & Social Media Intern">Fundraising & Social Media Intern (Remote)</option>
+              <option value="Community Drive Coordinator">Community Book / Health Drive Lead</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="applicantCity">City / College / Organization *</label>
+            <input type="text" id="applicantCity" class="form-input" placeholder="e.g., Delhi University / Noida" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            Submit Application & Get Referral ID
+          </button>
+        </form>
+      </div>
+
+      <!-- Instant Confirmation State -->
+      <div id="joinSuccessContainer" style="display: none; text-align: center; padding: 1rem 0;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--accent-secondary-soft); color: var(--accent-secondary); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: 800;">✓</div>
+        <h3 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Welcome to Basti Ki Pathshala!</h3>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.25rem;" id="joinSuccessMsg"></p>
+        <div class="receipt-box" style="text-align: center;">
+          <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Your Unique Intern / Volunteer Code</div>
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--accent-primary); margin-top: 0.3rem;" id="generatedRefCode">BKP-2026</div>
+        </div>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="closeModal('joinModal')">Start Exploring Resources</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: RESOURCE HUB PREVIEW
+       ======================================================================== -->
+  <div class="modal-backdrop" id="resourceModal" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('resourceModal')" aria-label="Close modal">✕</button>
+      <span class="eyebrow" style="margin-bottom: 0.5rem;">Resource Preview</span>
+      <h3 id="resourceModalTitle" style="font-size: 1.35rem; margin-bottom: 0.85rem;">Toolkit Guide</h3>
+      <pre id="resourceModalContent" style="white-space: pre-wrap; font-family: 'Inter', sans-serif; font-size: 0.88rem; line-height: 1.6; background: var(--bg-primary); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light); color: var(--text-secondary); margin-bottom: 1.25rem;"></pre>
+      <div style="display: flex; gap: 0.75rem;">
+        <button type="button" class="btn btn-primary" id="modalDownloadResourceBtn" style="flex: 1;">Download Guide (.txt)</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('resourceModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (All Interactive Features, 100% Self-Contained)
+       ======================================================================== -->
+    <script src="script.js" defer></script>
+</body>
+</html>
